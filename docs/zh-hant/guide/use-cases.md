@@ -5,7 +5,7 @@ Plugin Manager 已經使用在 Fresns 社區程式中，並且構建了一個 Fr
 > Fresns 是一款免費開源的社交網絡服務軟體，專為跨平台而打造的通用型社區產品，支持靈活多樣的內容形態，可以滿足多種運營場景，符合時代潮流，更開放且更易於二次開發。
 
 - Fresns 官網 [https://fresns.org](https://fresns.org/zh-hans/)
-- Fresns 應用市場 [https://marketplace.fresns.com](https://marketplace.fresns.com/zh-hans/open-source)
+- Fresns 應用中心 [https://apps.fresns.org](https://apps.fresns.org/zh-hant)
 
 ## 管理選單
 

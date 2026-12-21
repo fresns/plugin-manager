@@ -8,7 +8,7 @@
 | --- | --- |
 | `\FresnsCmdWord` | Command Word Facades |
 | `FresnsEmail` | Requesting Object `fskey`, Leaving blank or filling in `Fresns` means that the main program handles the request |
-| `sendEmail` | Command Word([Reference Fresns command word](https://docs.fresns.com/open-source/supports/cmd-words/basic.html)) |
+| `sendEmail` | Command Word([Reference Fresns command word](https://docs.fresns.org/extensions/supports/cmd-words/basic.html)) |
 | `$wordBody` | Parameter list of command word parameters |
 
 ```php

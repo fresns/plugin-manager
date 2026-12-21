@@ -8,7 +8,7 @@
 | --- | --- |
 | `\FresnsCmdWord` | 指令字立面（Facades） |
 | `FresnsEmail` | 請求物件 `fskey`，留空或填 `Fresns` 則表示由主程式處理請求 |
-| `sendEmail` | 指令字（可參考 [Fresns 指令字](https://docs.fresns.com/zh-hans/open-source/supports/cmd-words/basic.html)） |
+| `sendEmail` | 指令字（可參考 [Fresns 指令字](https://docs.fresns.org/zh-hans/extensions/supports/cmd-words/basic.html)） |
 | `$wordBody` | 指令字傳參的參數列表 |
 
 ```php

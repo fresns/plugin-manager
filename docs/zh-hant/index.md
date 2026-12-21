@@ -9,7 +9,7 @@ hero:
   text: 讓 Laravel 應用更具組織性和可擴充性
   tagline: 外掛管理器是一個便捷的 Laravel 擴充包，用於模組化管理您的龐大 Laravel 應用程式。每個外掛就像一個獨立的 Laravel 應用或者微服務，可以定義自己的視圖、控制器和模型。
   image:
-      src: https://assets.fresns.com/images/icons/pm.png
+      src: https://assets.fresns.org/images/icons/pm.png
       alt: PluginManager
   actions:
     - theme: brand
