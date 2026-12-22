@@ -11,7 +11,7 @@ php artisan fresns
 ## 2、引入專案路徑（自動識別，回車即可）
 
 ```sh
-export /path/to/project/vendor/bin
+export PATH=/path/to/project:/path/to/project/vendor/bin:$PATH
 ```
 
 ## 3、進入外掛目錄

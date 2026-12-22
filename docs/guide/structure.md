@@ -56,7 +56,7 @@ laravel/            // Main Program
     },
     "autoload": {
         "psr-4": {
-            "Plugins\\DemoPlugin\\": "./"
+            "Plugins\\DemoPlugin\\": "app"
         }
     }
 }
@@ -114,4 +114,4 @@ Assets are distributed to the public directory when the plugin is installed and 
 
 | Plugin Folder | Publish to the site resource directory |
 | --- | --- |
-| /plugins/`{fskey}`/Resources/assets/ | /public/assets/`{fskey}`/ |
+| /plugins/`{fskey}`/resources/assets/ | /public/assets/`{fskey}`/ |

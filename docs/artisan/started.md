@@ -11,7 +11,7 @@ php artisan fresns
 ## 2. Introduce the project path (auto-identify, just enter)
 
 ```sh
-export /path/to/project/vendor/bin
+export PATH=/path/to/project:/path/to/project/vendor/bin:$PATH
 ```
 
 ## 3. Go to the plugin directory

@@ -17,7 +17,7 @@ fresns back                         # 回到项目根目录
 ```sh
 fresns make:command                 # 生成插件 Command
 fresns make:migration               # 生成插件 Migration
-fresns make:seed                    # 生成插件 Seed
+fresns make:seeder                  # 生成插件 Seed
 fresns make:factory                 # 生成插件 Factory
 fresns make:provider                # 生成插件 Provider
 fresns make:controller              # 生成插件 Controller
@@ -55,7 +55,7 @@ fresns plugin:migrate-rollback      # 回滚插件 Migrate
 fresns plugin:migrate-refresh       # 刷新插件 Migrate
 fresns plugin:migrate-reset         # 重置插件 Migrate
 fresns plugin:seed                  # 执行插件 Seed
-fresns plugin:install               # 安装插件（逐个执行 unzip/publish/composer-update/migrate 指令）
+fresns plugin:install               # 安装插件（逐个执行 unzip/composer-update/migrate/publish 指令）
 fresns plugin:uninstall             # 卸载插件
 ```
 
@@ -71,7 +71,7 @@ php artisan plugin:migrate-rollback # 回滚插件 Migrate
 php artisan plugin:migrate-refresh  # 刷新插件 Migrate
 php artisan plugin:migrate-reset    # 重置插件 Migrate
 php artisan plugin:seed             # 执行插件 Seed
-php artisan plugin:install          # 安装插件（逐个执行 unzip/publish/composer-update/migrate 指令）
+php artisan plugin:install          # 安装插件（逐个执行 unzip/composer-update/migrate/publish 指令）
 php artisan plugin:uninstall        # 卸载插件
 ```
 

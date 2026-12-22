@@ -56,7 +56,7 @@ laravel/            // 主程序
     },
     "autoload": {
         "psr-4": {
-            "Plugins\\DemoPlugin\\": "./"
+            "Plugins\\DemoPlugin\\": "app"
         }
     }
 }
@@ -114,4 +114,4 @@ protected $listen = [
 
 | 插件文件夹 | 分发到站点资源目录 |
 | --- | --- |
-| /plugins/`{fskey}`/Resources/assets/ | /public/assets/`{fskey}`/ |
+| /plugins/`{fskey}`/resources/assets/ | /public/assets/`{fskey}`/ |

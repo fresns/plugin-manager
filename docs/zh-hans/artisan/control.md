@@ -2,7 +2,7 @@
 
 ## 解压插件包
 
-Unzip the plugin files into the `/plugins/` directory, the final directory will be `/plugins/{fskey}/`.
+将插件文件解压到 `/plugins/` 目录，最终目录为 `/plugins/{fskey}/`。
 
 ```sh
 fresns plugin:unzip /www/wwwroot/fresns/storage/plugins/downloads/123e4567-e89b-12d3-a456-426614174000.zip
@@ -16,7 +16,7 @@ php artisan plugin:unzip /www/wwwroot/fresns/storage/plugins/downloads/123e4567-
 
 ## 发布插件
 
-Publish static resources for the plugin `DemoPlugin`.
+发布插件 `DemoPlugin` 的静态资源。
 
 ```sh
 fresns plugin:publish
@@ -28,11 +28,11 @@ fresns plugin:publish
 php artisan plugin:publish DemoPlugin
 ```
 
-- `/plugins/DemoPlugin/Resources/assets/` Distribute to web directories `/public/assets/DemoPlugin/`
+- 将 `/plugins/DemoPlugin/resources/assets/` 分发到网站目录 `/public/assets/DemoPlugin/`
 
 ## 撤销插件
 
-Unpublish static resources for the plugin `DemoPlugin`.
+撤销发布插件 `DemoPlugin` 的静态资源。
 
 ```sh
 fresns plugin:unpublish
@@ -44,11 +44,11 @@ fresns plugin:unpublish
 php artisan plugin:unpublish DemoPlugin
 ```
 
-- `/plugins/DemoPlugin/Resources/assets/` Distribute to web directories `/public/assets/DemoPlugin/`
+- 删除网站目录 `/public/assets/DemoPlugin/`
 
 ## 更新插件 Composer 依赖
 
-Composer all plugins.
+更新所有插件的 Composer 依赖包。
 
 ```sh
 fresns plugin:composer-update
@@ -62,7 +62,7 @@ php artisan plugin:composer-update
 
 ## 执行插件 Migrate
 
-Migrate the given plugin, or without a plugin an argument, migrate all plugins.
+执行指定插件的数据库迁移，不指定插件时执行所有插件的迁移。
 
 ```sh
 fresns plugin:migrate
@@ -76,7 +76,7 @@ php artisan plugin:migrate DemoPlugin
 
 ## 回滚插件 Migrate
 
-Rollback the given plugin, or without an argument, rollback all plugins.
+回滚指定插件的数据库迁移，不指定插件时回滚所有插件的迁移。
 
 ```sh
 fresns plugin:migrate-rollback
@@ -90,7 +90,7 @@ php artisan plugin:migrate-rollback DemoPlugin
 
 ## 刷新插件 Migrate
 
-Refresh the migration for the given plugin, or without a specified plugin refresh all plugins migrations.
+刷新指定插件的数据库迁移，不指定插件时刷新所有插件的迁移。
 
 ```sh
 fresns plugin:migrate-refresh
@@ -104,7 +104,7 @@ php artisan plugin:migrate-refresh DemoPlugin
 
 ## 重置插件 Migrate
 
-Reset the migration for the given plugin, or without a specified plugin reset all plugins migrations.
+重置指定插件的数据库迁移，不指定插件时重置所有插件的迁移。
 
 ```sh
 fresns plugin:migrate-reset
@@ -118,7 +118,7 @@ php artisan plugin:migrate-reset DemoPlugin
 
 ## 执行插件 Seed
 
-Seed the given plugin, or without an argument, seed all plugins.
+执行指定插件的数据填充，不指定插件时执行所有插件的数据填充。
 
 ```sh
 fresns plugin:seed
@@ -132,7 +132,7 @@ php artisan plugin:seed DemoPlugin
 
 ## 安装插件
 
-Execute the `plugin:unzip`、`plugin:composer-update`、`plugin:migrate`、`plugin:publish` commands in that order.
+依次执行 `plugin:unzip`、`plugin:composer-update`、`plugin:migrate`、`plugin:publish` 指令。
 
 ```sh
 fresns plugin:install /www/wwwroot/fresns/storage/plugins/123e4567-e89b-12d3-a456-426614174000.zip
@@ -148,21 +148,31 @@ php artisan plugin:install /www/wwwroot/fresns/storage/plugins/123e4567-e89b-12d
 
 ## 卸载插件
 
-Uninstall the plugin and select whether you want to clean the data of the plugin.
+卸载插件，并选择是否清除插件的数据。
 
 ```sh
-fresns plugin:uninstall --cleandata=true
-fresns plugin:uninstall --cleandata=false
+# 保留数据
+fresns plugin:uninstall
+
+# 清除数据
+fresns plugin:uninstall --cleardata=true
 ```
 
 或者
 
 ```sh
-php artisan plugin:uninstall DemoPlugin --cleandata=true
-php artisan plugin:uninstall DemoPlugin --cleandata=false
+# 保留数据
+php artisan plugin:uninstall DemoPlugin
+
+# 清除数据
+php artisan plugin:uninstall DemoPlugin --cleardata=true
 ```
 
-- `/plugins/DemoPlugin/` Physically deletion the folder.
-- `/public/assets/DemoPlugin/` Physically deletion the folder.
-- Remove the plugin composer dependency package (skip if the main application or another plugin is in use)
-- Logically deletion the value of the record where the `fskey` column of the `plugins` table is `DemoPlugin`.
+::: warning 注意
+默认保留数据。在 v3.4.0 及更早版本中，`--cleardata=false` 也会清除数据，需要保留数据时请不要传该选项。
+:::
+
+- 物理删除 `/plugins/DemoPlugin/` 文件夹。
+- 物理删除 `/public/assets/DemoPlugin/` 文件夹。
+- 移除插件的 Composer 依赖包（如果主程序或其他插件正在使用则跳过）
+- 逻辑删除 `plugins` 表中 `fskey` 为 `DemoPlugin` 的记录。

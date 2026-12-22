@@ -17,7 +17,7 @@ fresns back                         # 回到專案根目錄
 ```sh
 fresns make:command                 # 產生外掛 Command
 fresns make:migration               # 產生外掛 Migration
-fresns make:seed                    # 產生外掛 Seed
+fresns make:seeder                  # 產生外掛 Seed
 fresns make:factory                 # 產生外掛 Factory
 fresns make:provider                # 產生外掛 Provider
 fresns make:controller              # 產生外掛 Controller
@@ -55,7 +55,7 @@ fresns plugin:migrate-rollback      # 復原外掛 Migrate
 fresns plugin:migrate-refresh       # 刷新外掛 Migrate
 fresns plugin:migrate-reset         # 重置外掛 Migrate
 fresns plugin:seed                  # 執行外掛 Seed
-fresns plugin:install               # 安裝外掛（逐一執行 unzip/publish/composer-update/migrate 指令）
+fresns plugin:install               # 安裝外掛（逐一執行 unzip/composer-update/migrate/publish 指令）
 fresns plugin:uninstall             # 解除安裝外掛
 ```
 
@@ -71,7 +71,7 @@ php artisan plugin:migrate-rollback # 復原外掛 Migrate
 php artisan plugin:migrate-refresh  # 刷新外掛 Migrate
 php artisan plugin:migrate-reset    # 重置外掛 Migrate
 php artisan plugin:seed             # 執行外掛 Seed
-php artisan plugin:install          # 安裝外掛（逐一執行 unzip/publish/composer-update/migrate 指令）
+php artisan plugin:install          # 安裝外掛（逐一執行 unzip/composer-update/migrate/publish 指令）
 php artisan plugin:uninstall        # 解除安裝外掛
 ```
 

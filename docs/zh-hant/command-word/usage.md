@@ -7,7 +7,7 @@
 | 名稱 | 說明 |
 | --- | --- |
 | `\FresnsCmdWord` | 指令字立面（Facades） |
-| `FresnsEmail` | 請求物件 `fskey`，留空或填 `Fresns` 則表示由主程式處理請求 |
+| `FresnsEmail` | 請求物件 `fskey`，不傳（`plugin()`）或填 `Fresns` 則表示由主程式處理請求 |
 | `sendEmail` | 指令字（可參考 [Fresns 指令字](https://docs.fresns.org/zh-hans/extensions/supports/cmd-words/basic.html)） |
 | `$wordBody` | 指令字傳參的參數列表 |
 
@@ -78,6 +78,17 @@ $wordBody = [
 | 21010 | 指令字功能已關閉 |
 | 21011 | 指令字配置不正確 |
 
+其中，以下錯誤碼由指令字管理器自動返回，其餘錯誤碼供外掛開發者使用。
+
+| Code | 返回時機 |
+| --- | --- |
+| 21001 | 外掛未安裝或未啟用 |
+| 21002 | 外掛沒有註冊該指令字 |
+| 21004 | 指令字沒有返回任何內容（`null`） |
+| 21005 | 參數未通過 [DTO](../dto/) 驗證，`data` 中為具體原因 |
+| 21006 | 處理指令字的類別或方法不存在 |
+| 21007 | 指令字的返回結果不符合[輸出](development.md#輸出)要求，`data` 中為具體原因 |
+
 ## 結果處理 fresnsResp
 
 如果你是標準的使用指令字回參結果，可以藉助 Fresns Response 幫助你快速處理請求的返參。
@@ -102,9 +113,14 @@ $fresnsResp->getCode(); //只取得 code
 $fresnsResp->getMessage(); //只取得 message
 $fresnsResp->getData(); //只取得 data 全量數據
 $fresnsResp->getData('user.nickname'); //只取得 data 中指定參數，例如 data.user.nickname
+$fresnsResp->getData('user.nickname', '預設值'); //指定參數不存在時的預設值
 
-$fresnsResp->isSuccessResponse(); //判斷請求是否為 true
-$fresnsResp->isErrorResponse(); //判斷請求是否為 false
+$fresnsResp->isSuccessResponse(); //請求是否成功，即 code 為 0
+$fresnsResp->isErrorResponse(); //請求是否失敗，即 code 不為 0
 
 $fresnsResp->getErrorResponse(); //內部使用輸出原始數據，API 呼叫輸出 JSON
 ```
+
+::: tip 提示
+期望返回 JSON 的請求（`Accept: application/json`），`getErrorResponse()` 會拋出異常中斷執行，並輸出 `code` 和 `message`；其他情況則以陣列形式返回原始數據。
+:::

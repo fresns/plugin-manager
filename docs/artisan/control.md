@@ -28,7 +28,7 @@ or
 php artisan plugin:publish DemoPlugin
 ```
 
-- `/plugins/DemoPlugin/Resources/assets/` Distribute to web directories `/public/assets/DemoPlugin/`
+- `/plugins/DemoPlugin/resources/assets/` Distribute to web directories `/public/assets/DemoPlugin/`
 
 ## Unpublish
 
@@ -44,11 +44,11 @@ or
 php artisan plugin:unpublish DemoPlugin
 ```
 
-- `/plugins/DemoPlugin/Resources/assets/` Distribute to web directories `/public/assets/DemoPlugin/`
+- Delete the web directory `/public/assets/DemoPlugin/`
 
 ## Update Plugin Composer Package
 
-Composer all plugins.
+Update the Composer packages of all plugins.
 
 ```sh
 fresns plugin:composer-update
@@ -62,7 +62,7 @@ php artisan plugin:composer-update
 
 ## Run Plugin Migrate
 
-Migrate the given plugin, or without a plugin an argument, migrate all plugins.
+Migrate the given plugin, or without an argument, migrate all plugins.
 
 ```sh
 fresns plugin:migrate
@@ -149,18 +149,28 @@ php artisan plugin:install /www/wwwroot/fresns/storage/plugins/123e4567-e89b-12d
 Uninstall the plugin and select whether you want to clean the data of the plugin.
 
 ```sh
+# Keep the data
+fresns plugin:uninstall
+
+# Clear the data
 fresns plugin:uninstall --cleardata=true
-fresns plugin:uninstall --cleardata=false
 ```
 
 or
 
 ```sh
+# Keep the data
+php artisan plugin:uninstall DemoPlugin
+
+# Clear the data
 php artisan plugin:uninstall DemoPlugin --cleardata=true
-php artisan plugin:uninstall DemoPlugin --cleardata=false
 ```
 
-- `/plugins/DemoPlugin/` Physically deletion the folder.
-- `/public/assets/DemoPlugin/` Physically deletion the folder.
+::: warning
+The data is kept by default. In v3.4.0 and earlier, `--cleardata=false` also clears the data. To keep the data, do not pass the option.
+:::
+
+- `/plugins/DemoPlugin/` Physically delete the folder.
+- `/public/assets/DemoPlugin/` Physically delete the folder.
 - Remove the plugin composer dependency package (skip if the main application or another plugin is in use)
-- Logically deletion the value of the record where the `fskey` column of the `plugins` table is `DemoPlugin`.
+- Logically delete the record where the `fskey` column of the `plugins` table is `DemoPlugin`.

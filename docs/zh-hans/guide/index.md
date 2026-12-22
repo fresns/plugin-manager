@@ -51,4 +51,4 @@ Plugin Manager 已经使用在 Fresns 社区程序中，并且构建了一个 Fr
 
 ## 许可协议
 
-Plugin Manager 遵循 [Apache-2.0](https://github.com/fresns/plugin-manager/blob/2.x/LICENSE) 开源协议。
+Plugin Manager 遵循 [Apache-2.0](https://github.com/fresns/plugin-manager/blob/3.x/LICENSE) 开源协议。

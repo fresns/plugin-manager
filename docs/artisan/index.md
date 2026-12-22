@@ -17,7 +17,7 @@ fresns back                         # Back to the fresns root directory
 ```sh
 fresns make:command                 # Generate Plugin Command
 fresns make:migration               # Generate Plugin Migration
-fresns make:seed                    # Generate Plugin Seed
+fresns make:seeder                  # Generate Plugin Seed
 fresns make:factory                 # Generate Plugin Factory
 fresns make:provider                # Generate Plugin Provider
 fresns make:controller              # Generate Plugin Controller
@@ -55,7 +55,7 @@ fresns plugin:migrate-rollback      # Rollback Plugin Migrate
 fresns plugin:migrate-refresh       # Refresh Plugin Migrate
 fresns plugin:migrate-reset         # Reset Plugin Migrate
 fresns plugin:seed                  # Run Plugin Seed
-fresns plugin:install               # Install Plugin (Run the unzip/publish/composer-update/migrate command in sequence)
+fresns plugin:install               # Install Plugin (Run the unzip/composer-update/migrate/publish command in sequence)
 fresns plugin:uninstall             # Uninstall Plugin
 ```
 
@@ -71,7 +71,7 @@ php artisan plugin:migrate-rollback # Rollback Plugin Migrate
 php artisan plugin:migrate-refresh  # Refresh Plugin Migrate
 php artisan plugin:migrate-reset    # Reset Plugin Migrate
 php artisan plugin:seed             # Run Plugin Seed
-php artisan plugin:install          # Install Plugin (Run the unzip/publish/composer-update/migrate command in sequence)
+php artisan plugin:install          # Install Plugin (Run the unzip/composer-update/migrate/publish command in sequence)
 php artisan plugin:uninstall        # Uninstall Plugin
 ```
 
@@ -80,13 +80,13 @@ php artisan plugin:uninstall        # Uninstall Plugin
 ### fresns mode
 
 ```sh
-php artisan plugin:activate         # Activate Plugin
-php artisan plugin:deactivate       # Deactivate Plugin
+fresns plugin:activate              # Activate Plugin
+fresns plugin:deactivate            # Deactivate Plugin
 ```
 
 ### artisan mode
 
 ```sh
-fresns plugin:activate              # Activate Plugin
-fresns plugin:deactivate            # Deactivate Plugin
+php artisan plugin:activate         # Activate Plugin
+php artisan plugin:deactivate       # Deactivate Plugin
 ```

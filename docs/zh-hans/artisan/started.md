@@ -11,7 +11,7 @@ php artisan fresns
 ## 2、引入项目路径（自动识别，回车即可）
 
 ```sh
-export /path/to/project/vendor/bin
+export PATH=/path/to/project:/path/to/project/vendor/bin:$PATH
 ```
 
 ## 3、进入插件目录

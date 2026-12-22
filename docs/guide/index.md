@@ -53,4 +53,4 @@ Plugin Manager has been used in the Fresns community app and has built an ecosys
 
 ## License
 
-Released under the [Apache-2.0](https://github.com/fresns/plugin-manager/blob/2.x/LICENSE) License
+Released under the [Apache-2.0](https://github.com/fresns/plugin-manager/blob/3.x/LICENSE) License
