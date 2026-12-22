@@ -47,7 +47,8 @@ class PluginUninstallCommand extends Command
                 'fskey' => $pluginFskey,
             ]);
 
-            if ($this->option('cleardata')) {
+            // The option value is a string on the command line, "false" and "0" must not clear the data
+            if (filter_var($this->option('cleardata'), FILTER_VALIDATE_BOOLEAN)) {
                 $this->call('plugin:migrate-rollback', [
                     'fskey' => $pluginFskey,
                 ]);
