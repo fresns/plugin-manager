@@ -19,6 +19,15 @@ class PluginComposerUpdateCommand extends Command
 
     public function handle()
     {
+        $missingCommands = Process::missingCommands(['php', 'composer']);
+        if ($missingCommands) {
+            $this->error('Command not found: '.implode(', ', $missingCommands));
+            $this->line('Searched PATH: '.Process::getPath());
+            $this->line('Please set CLI_PATH in the .env file to the directory of the command, separate multiple directories with "'.PATH_SEPARATOR.'"');
+
+            return Command::FAILURE;
+        }
+
         $httpProxy = config('app.http_proxy');
 
         $process = Process::run(<<<"SHELL"
